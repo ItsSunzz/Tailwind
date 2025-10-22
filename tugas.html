@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SELERA - Distro Pakaian & Tas Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f8f8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hero-background {
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-background::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 2;
+        }
+
+        .hero-background>div {
+            position: relative;
+            z-index: 3;
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button {
+            background-color: #ff5722;
+            color: white;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #e64a19;
+            transform: scale(1.02);
+        }
+
+        .product-img {
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 0.75rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-container {
+            position: relative;
+        }
+
+        .timeline-container:before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #ff5722;
+            border-radius: 9999px;
+            z-index: 5;
+        }
+
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background-color: #ff5722;
+            border: 4px solid #f8f8f8;
+            border-radius: 50%;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="selera (2).png" alt="Logo SELERA Distro" class="w-10 h-10 object-cover rounded-full shadow-md"
+                    onerror="this.onerror=null; this.src='https://placehold.co/40x40/000000/ffffff?text=S';">
+                <div>
+                    <h1 class="font-extrabold text-2xl text-gray-900 tracking-wider">SELERA</h1>
+                    <p class="text-xs text-gray-600">Distro Pakaian & Tas</p>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home"
+                    class="text-gray-700 hover:text-black font-semibold transition hover:underline underline-offset-4 decoration-2 decoration-[#ff5722]">Beranda</a>
+                <a href="#produk"
+                    class="text-gray-700 hover:text-black font-semibold transition hover:underline underline-offset-4 decoration-2 decoration-[#ff5722]">Produk</a>
+                <a href="#tentang"
+                    class="text-gray-700 hover:text-black font-semibold transition hover:underline underline-offset-4 decoration-2 decoration-[#ff5722]">Tentang
+                    Kami</a>
+                <a href="#kontak"
+                    class="text-gray-700 hover:text-black font-semibold transition hover:underline underline-offset-4 decoration-2 decoration-[#ff5722]">Kontak</a>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden text-gray-700 p-2 rounded-lg hover:bg-gray-100 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7">
+                    </path>
+                </svg>
+            </button>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t overflow-hidden">
+            <a href="#home" class="block px-6 py-3 text-gray-700 hover:bg-gray-50 text-center"
+                onclick="document.getElementById('mobileMenu').classList.add('hidden');">Beranda</a>
+            <a href="#produk" class="block px-6 py-3 text-gray-700 hover:bg-gray-50 text-center"
+                onclick="document.getElementById('mobileMenu').classList.add('hidden');">Produk</a>
+            <a href="#tentang" class="block px-6 py-3 text-gray-700 hover:bg-gray-50 text-center"
+                onclick="document.getElementById('mobileMenu').classList.add('hidden');">Tentang Kami</a>
+            <a href="#kontak" class="block px-6 py-3 text-gray-700 hover:bg-gray-50 text-center"
+                onclick="document.getElementById('mobileMenu').classList.add('hidden');">Kontak</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-background min-h-screen pt-32 pb-20 px-4 sm:px-6 lg:px-8 flex items-center">
+        <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="text-white order-2 md:order-1">
+                <h2 class="text-5xl sm:text-6xl font-extrabold mb-4 leading-tight"><span
+                        class="text-[#ff5722]">SELERA</span> Style. Gaya Masa Kini.</h2>
+                <p class="text-xl mb-4 text-gray-300">Distro Pakaian & Tas Premium untuk Ekspresi Diri Anda.</p>
+                <p class="text-lg mb-8 text-gray-400">Temukan koleksi eksklusif SELERA dengan desain streetwear yang unik, bahan berkualitas, dan harga yang kompetitif. Tampil beda, tunjukkan selera Anda!</p>
+                <a href="#produk"
+                    class="cta-button inline-block px-10 py-3 rounded-xl font-bold shadow-lg uppercase tracking-wider">
+                    Lihat Semua Produk
+                </a>
+            </div>
+            <div class="flex justify-center order-1 md:order-2">
+                <img src="foto1.png" alt="Produk Pakaian SELERA"
+                    class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-3xl shadow-2xl border-4 border-white transition transform hover:scale-105"
+                    onerror="this.onerror=null; this.src='https://placehold.co/320x320/333333/ffffff?text=FOTO+PRODUK+UTAMA';">
+            </div>
+        </div>
+    </section>
+
+    <section id="produk" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-4 text-gray-900">Koleksi Terbaru SELERA</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-4xl mx-auto">T-Shirt dan Tas terbaik kami yang dirancang untuk kenyamanan dan gaya maksimal.</p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8">
+                <div class="bg-gray-50 p-4 rounded-xl shadow-lg card-hover">
+                    <img src="foto1.png" alt="Selera T-Shirt" class="product-img w-full h-auto mb-4"
+                        onerror="this.onerror=null; this.src='https://placehold.co/300x300/e64a19/ffffff?text=T-SHIRT';">
+                    <h3 class="font-bold text-lg mb-1 text-gray-900 truncate">Selera T-Shirt</h3>
+                    <p class="text-[#ff5722] font-extrabold text-xl mb-2">Rp 125.000</p>
+                    <p class="text-sm text-gray-500 mb-4">Kaos Cotton Combed 30s hitam oversize. Desain minimalis elegan dengan sablon logo di belakang.</p>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-xl shadow-lg card-hover">
+                    <img src="foto2.png" alt="Joyride T-Shirt" class="product-img w-full h-auto mb-4"
+                        onerror="this.onerror=null; this.src='https://placehold.co/300x300/333333/ffffff?text=HOODIE';">
+                    <h3 class="font-bold text-lg mb-1 text-gray-900 truncate">Joyride T-Shirt</h3>
+                    <p class="text-[#ff5722] font-extrabold text-xl mb-2">Rp 125.000</p>
+                    <p class="text-sm text-gray-500 mb-4">Kaos krem dengan grafis fun dan retro bergambar Vespa di belakang. Bahan Cotton Combed yang nyaman untuk gaya santai.</p>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-xl shadow-lg card-hover">
+                    <img src="foto3.png" alt="Flow Beyond T-Shirt" class="product-img w-full h-auto mb-4"
+                        onerror="this.onerror=null; this.src='https://placehold.co/300x300/0f0f0f/ffffff?text=TAS+SLINGBAG';">
+                    <h3 class="font-bold text-lg mb-1 text-gray-900 truncate">Flow Beyond T-Shirt</h3>
+                    <p class="text-[#ff5722] font-extrabold text-xl mb-2">Rp 125.000</p>
+                    <p class="text-sm text-gray-500 mb-4">Kaos hitam bergaya futuristik dengan sablon grafis ombak dinamis berwarna ungu-biru. Tampilan berani dan stylish.</p>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-xl shadow-lg card-hover">
+                    <img src="foto4.jpeg" alt="Canvas Soul Totebag" class="product-img w-full h-auto mb-4"
+                        onerror="this.onerror=null; this.src='https://placehold.co/300x300/555555/ffffff?text=TOPI+SNAPBACK';">
+                    <h3 class="font-bold text-lg mb-1 text-gray-900 truncate">Canvas Soul Totebag</h3>
+                    <p class="text-[#ff5722] font-extrabold text-xl mb-2">Rp 89.999</p>
+                    <p class="text-sm text-gray-500 mb-4">Tas kanvas putih dengan sablon sentimental tema sepatu. Ideal sebagai tas belanja, kuliah, atau tas santai harian.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#kontak"
+                    class="bg-[#ff5722] text-white px-8 py-3 rounded-xl font-bold hover:bg-[#e64a19] transition shadow-lg inline-block">
+                    Pesan via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-100">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-4 text-gray-900">SELERA</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">SELERA didirikan dengan visi untuk menjadi garda depan streetwear lokal, menghadirkan koleksi pakaian dan tas yang tidak hanya mengikuti tren, tetapi juga mengedepankan kualitas dan kenyamanan. Setiap desain kami adalah perpaduan antara kreativitas otentik dengan pemahaman mendalam tentang budaya fashion kontemporer Indonesia. Kami berkomitmen untuk mendukung pertumbuhan ekonomi lokal dan didukung oleh tim yang kompeten dalam mewujudkan produk-produk fashion terbaik untuk Anda.</p>
+
+            <div class="bg-white p-8 rounded-2xl shadow-xl mb-16">
+                <h3 class="text-3xl font-bold mb-8 text-gray-900 border-b pb-4 border-gray-200">Pendiri SELERA</h3>
+
+                <div class="md:flex items-center space-x-6 mb-10">
+                    <img src="profil.jfif"
+                        class="w-32 h-32 object-cover rounded-full flex-shrink-0 mx-auto md:mx-0 mb-4 md:mb-0 border-4 border-gray-100 shadow-md">
+                    <div>
+                        <h4 class="text-xl font-extrabold text-[#ff5722]">SETIAJI SUNU WAHYU PURBOWO</h4>
+                        <p class="text-gray-900 font-semibold mb-2">Founder & Owner SELERA</p>
+                        <p class="text-gray-600 text-sm">Saya adalah pendiri SELERA, sebuah UMKM distro lokal yang bersemangat menyajikan streetwear yang mencerminkan gaya hidup anak muda Indonesia. Peran saya adalah memimpin perpaduan antara kreativitas produk dan kecanggihan digital untuk membangun brand yang kuat.</p>
+                    </div>
+                </div>
+
+                <div class="mb-10">
+                    <h4 class="text-xl font-bold text-gray-900 mb-4">Kemampuan Teknis</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-base font-semibold text-gray-700">HTML & Tailwind CSS</span>
+                                <span class="text-sm font-bold text-[#ff5722]">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-[#ff5722] h-2.5 rounded-full transition-all duration-1000"
+                                    style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-base font-semibold text-gray-700">UI/UX Design</span>
+                                <span class="text-sm font-bold text-[#ff5722]">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-[#ff5722] h-2.5 rounded-full transition-all duration-1000"
+                                    style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-10">
+                    <h4 class="text-xl font-bold text-gray-900 mb-6 border-b pb-2 border-gray-100">Timeline Pengalaman</h4>
+                    <div class="timeline-container relative pl-4">
+                        <div class="timeline-item">
+                            <h5 class="font-bold text-lg text-gray-900">Founder SELERA</h5>
+                            <p class="text-sm text-gray-500">2024 - Sekarang</p>
+                            <p class="text-gray-600 mt-1">Memimpin secara kreatif dan strategis dalam digitalisasi bisnis SELERA.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h5 class="font-bold text-lg text-gray-900">Web Development Bootcamp</h5>
+                            <p class="text-sm text-gray-500">2023 - 2024</p>
+                            <p class="text-gray-600 mt-1">Menguasai teknik pengembangan Front End modern dan framework CSS Utility</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2 border-gray-100">Galeri Proyek Pilihan</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <a href="#produk"
+                            class="block rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 transform hover:scale-[1.03]">
+                            <img src="foto1.png">
+                            <p class="p-2 text-center text-sm font-semibold text-gray-800 bg-gray-50">SELERA Oversize Tee</p>
+                        </a>
+                        <a href="#produk"
+                            class="block rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 transform hover:scale-[1.03]">
+                            <img src="foto2.png">
+                            <p class="p-2 text-center text-sm font-semibold text-gray-800 bg-gray-50">Joyride T-Shirt</p>
+                        </a>
+                        <a href="#produk"
+                            class="block rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 transform hover:scale-[1.03]">
+                            <img src="foto3.png">
+                            <p class="p-2 text-center text-sm font-semibold text-gray-800 bg-gray-50">Flow Beyond T-Shirt</p>
+                        </a>
+                        <a href="#produk"
+                            class="block rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300 transform hover:scale-[1.03]">
+                            <img src="foto4.jpeg">
+                            <p class="p-2 text-center text-sm font-semibold text-gray-800 bg-gray-50">Canvas Soul Totebag</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-3xl font-bold text-center mb-8 text-gray-900 border-b pb-4 border-gray-200">Filosofi & Nilai Inti SELERA</h3>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-xl shadow-lg card-hover border-t-4 border-[#ff5722]">
+                        <div class="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Visi</h3>
+                        <p class="text-gray-600">Menjadi referensi utama streetwear di Indonesia, dikenal karena kualitas premium dan desain yang berani mencerminkan selera unik pelanggan.</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg card-hover border-t-4 border-black">
+                        <div class="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.047 12.007 12.007 0 00-2.43 5.483 12.007 12.007 0 002.43 5.483A11.955 11.955 0 0112 21.056a11.955 11.955 0 018.618-3.047 12.007 12.007 0 002.43-5.483 12.007 12.007 0 00-2.43-5.483z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Misi</h3>
+                        <p class="text-gray-600">Terus berinovasi dalam desain produk, menjaga kualitas bahan terbaik, dan memberikan pengalaman belanja yang cepat dan memuaskan.</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg card-hover border-t-4 border-[#ff5722]">
+                        <div class="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">Nilai</h3>
+                        <p class="text-gray-600">Integritas, Kualitas Premium, Inovasi Gaya, dan Kepuasan Pelanggan adalah pondasi dari setiap produk dan layanan kami.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-4xl font-bold text-center mb-4 text-gray-900">Hubungi Kami</h2>
+            <p class="text-center text-gray-600 mb-12">Siap tampil beda? Mari berbincang tentang produk SELERA favorit Anda!</p>
+
+            <div class="bg-gray-100 rounded-2xl shadow-xl p-8 md:p-12 grid md:grid-cols-2 gap-10">
+                <div class="space-y-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Info Toko & Pemesanan</h3>
+
+                    <div class="flex items-center space-x-4">
+                        <div
+                            class="w-12 h-12 bg-[#ff5722] rounded-full flex items-center justify-center flex-shrink-0 shadow-md">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">WhatsApp</p>
+                            <a href="https://wa.me/6282135902401" target="_blank"
+                                class="font-bold text-gray-900 hover:text-[#ff5722] transition">+62 821-3590-2401</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div
+                            class="w-12 h-12 bg-[#ff5722] rounded-full flex items-center justify-center flex-shrink-0 shadow-md">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                </path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Lokasi Toko</p>
+                            <a href="https://share.google/6cGLd75j09ak7GQCv" target="_blank"
+                                class="font-bold text-gray-900 hover:text-[#ff5722] transition">Gang Guruh, No.08 Sekar Pace, Jebres, Surakarta.</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div
+                            class="w-12 h-12 bg-[#ff5722] rounded-full flex items-center justify-center flex-shrink-0 shadow-md">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M7.75 2C4.67893 2 2 4.67893 2 7.75V16.25C2 19.3211 4.67893 22 7.75 22H16.25C19.3211 22 22 19.3211 22 16.25V7.75C22 4.67893 19.3211 2 16.25 2H7.75ZM12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7ZM18 6.25C18.4142 6.25 18.75 6.58579 18.75 7C18.75 7.41421 18.4142 7.75 18 7.75C17.5858 7.75 17.25 7.41421 17.25 7C17.25 6.58579 17.5858 6.25 18 6.25Z" />
+                            </svg>
+
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Instagram</p>
+                            <a href="https://www.instagram.com/distroselera.co" target="_blank"
+                                class="font-bold text-gray-900 hover:text-[#ff5722] transition">@selera.co</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:border-l md:pl-10">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Kirim Pesan Cepat</h3>
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-gray-700 font-semibold mb-2">Nama</label>
+                            <input type="text" id="name" required placeholder="Nama Lengkap Anda"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition">
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-gray-700 font-semibold mb-2">Email</label>
+                            <input type="email" id="email" required placeholder="nama@email.com"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-gray-700 font-semibold mb-2">Pesan/Pertanyaan</label>
+                            <textarea id="message" rows="4" required
+                                placeholder="Tanyakan tentang stok, ukuran, atau kerjasama..."
+                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="cta-button w-full px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            Kirim Pesan
+                        </button>
+                    </form>
+
+                    <div id="messageBox" class="mt-4 hidden p-4 rounded-lg bg-green-100 text-green-800 font-semibold">
+                        Pesan Anda berhasil dikirim! Kami akan segera merespons.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-10 px-4 sm:px-6 lg:px-8">
+        <div class="container mx-auto text-center">
+            <h3 class="text-3xl font-extrabold text-[#ff5722] mb-3">SELERA</h3>
+            <p class="text-gray-400 mb-6">Tampil Beda, Tunjukkan Selera Anda.</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#home" class="text-gray-400 hover:text-[#ff5722] transition">Beranda</a>
+                <a href="#produk" class="text-gray-400 hover:text-[#ff5722] transition">Produk</a>
+                <a href="#tentang" class="text-gray-400 hover:text-[#ff5722] transition">Tentang Kami</a>
+                <a href="#kontak" class="text-gray-400 hover:text-[#ff5722] transition">Kontak</a>
+            </div>
+            <p class="text-sm text-gray-500 border-t border-gray-700 pt-6">&copy; 2025 SELERA. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const messageBox = document.getElementById('messageBox');
+
+            setTimeout(() => {
+                messageBox.classList.remove('hidden');
+                document.getElementById('contactForm').reset();
+
+                setTimeout(() => {
+                    messageBox.classList.add('hidden');
+                }, 4000);
+
+            }, 500);
+        });
+    </script>
+</body>
+</html>
